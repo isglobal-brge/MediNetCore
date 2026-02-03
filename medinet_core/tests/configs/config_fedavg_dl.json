@@ -1,0 +1,88 @@
+{
+    "model_json": {
+        "train": {
+            "epochs": 2,
+            "batch_size": 16,
+            "rounds": 3,
+            "metrics": []
+        },
+        "federated": {
+            "name": "FedAvg",
+            "parameters": {
+                "fraction_fit": 1.0,
+                "fraction_eval": 0.3,
+                "min_fit_clients": 2,
+                "min_eval_clients": 1,
+                "min_available_clients": 2
+            }
+        },
+        "model": {
+            "metadata": {
+                "version": "1.0",
+                "model_type": "dl",
+                "framework": "pytorch"
+            },
+            "basic_info": {
+                "name": "test_fedavg_dl",
+                "description": "FedAvg Deep Learning test model"
+            },
+            "architecture": {
+                "layers": [
+                    {
+                        "name": "Input Layer",
+                        "type": "input",
+                        "params": {
+                            "features": 30
+                        },
+                        "readonly": true
+                    },
+                    {
+                        "name": "Linear",
+                        "type": "linear",
+                        "params": {
+                            "in_features": 30,
+                            "out_features": 16,
+                            "bias": true
+                        }
+                    },
+                    {
+                        "name": "ReLU",
+                        "type": "relu",
+                        "params": {}
+                    },
+                    {
+                        "name": "Linear",
+                        "type": "linear",
+                        "params": {
+                            "in_features": 16,
+                            "out_features": 1,
+                            "bias": true
+                        }
+                    },
+                    {
+                        "name": "Output Layer",
+                        "type": "output",
+                        "params": {
+                            "features": 1
+                        },
+                        "readonly": true
+                    }
+                ]
+            },
+            "training": {
+                "optimizer": {
+                    "type": "adam",
+                    "learning_rate": 0.001,
+                    "weight_decay": 0
+                },
+                "loss_function": "bce_with_logits",
+                "metrics": ["accuracy", "f1_score"],
+                "epochs": 2,
+                "batch_size": 16,
+                "rounds": 3
+            }
+        }
+    },
+    "server_address": "localhost:18080",
+    "algorithm": "fedavg"
+}

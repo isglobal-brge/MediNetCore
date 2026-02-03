@@ -1,0 +1,50 @@
+{
+    "model_json": {
+        "train": {
+            "rounds": 2,
+            "metrics": []
+        },
+        "federated": {
+            "name": "FedDPRF",
+            "parameters": {
+                "fraction_fit": 1.0,
+                "fraction_eval": 0.3,
+                "min_fit_clients": 2,
+                "min_eval_clients": 1,
+                "min_available_clients": 2
+            }
+        },
+        "model": {
+            "metadata": {
+                "version": "1.0",
+                "model_type": "ml",
+                "framework": "sklearn"
+            },
+            "basic_info": {
+                "name": "test_feddprf",
+                "description": "FedDPRF test model with differential privacy"
+            },
+            "training": {
+                "ml_method": "feddprf",
+                "n_trees_per_client": 3,
+                "max_depth": 4,
+                "epsilon_total": 2.0,
+                "min_samples_split": 2,
+                "rounds": 2
+            }
+        },
+        "algorithm": {
+            "ml_algorithm": {
+                "type": "dp_random_forest",
+                "hyperparameters": {
+                    "epsilon_total": 2.0,
+                    "max_depth": 4,
+                    "n_trees_per_client": 3,
+                    "min_samples_split": 2
+                }
+            }
+        }
+    },
+    "server_address": "localhost:18082",
+    "algorithm": "feddprf"
+}

@@ -1,0 +1,51 @@
+{
+    "model_json": {
+        "train": {
+            "rounds": 3,
+            "metrics": []
+        },
+        "federated": {
+            "name": "FedSVM",
+            "parameters": {
+                "fraction_fit": 1.0,
+                "fraction_eval": 0.3,
+                "min_fit_clients": 2,
+                "min_eval_clients": 1,
+                "min_available_clients": 2
+            }
+        },
+        "model": {
+            "metadata": {
+                "version": "1.0",
+                "model_type": "ml",
+                "framework": "sklearn"
+            },
+            "basic_info": {
+                "name": "test_fedsvm",
+                "description": "FedSVM test model"
+            },
+            "training": {
+                "ml_method": "fedsvm",
+                "C": 1.0,
+                "kernel_config": {
+                    "kernel": "rbf",
+                    "gamma": 0.01
+                },
+                "rounds": 3
+            }
+        },
+        "algorithm": {
+            "ml_algorithm": {
+                "type": "svm",
+                "hyperparameters": {
+                    "server_eps": 0.01,
+                    "C": 1.0,
+                    "kernel": "rbf",
+                    "gamma": 0.01
+                }
+            }
+        }
+    },
+    "server_address": "localhost:18081",
+    "algorithm": "fedsvm"
+}
